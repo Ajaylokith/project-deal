@@ -111,9 +111,10 @@ textarea {
 }
 
 .brand-icon {
-  width: 26px;
-  height: 28px;
+  width: 40px;
+  height: 40px;
   flex-shrink: 0;
+  border-radius: 50%;
 }
 
 /* Header & Hero Wrapper */
@@ -1091,12 +1092,14 @@ textarea {
 
 .register-layout {
   display: grid;
-  grid-template-columns: 1.55fr 0.95fr;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 0.95fr);
   gap: 28px;
   align-items: start;
+  min-width: 0;
 }
 
 .register-card {
+  min-width: 0;
   background: var(--white);
   border: 1px solid var(--border-light);
   border-radius: 20px;
@@ -1113,12 +1116,18 @@ textarea {
 
 .form-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 18px 20px;
   margin-top: 26px;
+  min-width: 0;
+}
+
+.register-sidebar {
+  min-width: 0;
 }
 
 .form-field {
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 7px;
@@ -1132,6 +1141,9 @@ textarea {
 
 .form-field input,
 .form-field select {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
   height: 46px;
   border: 1px solid #d9d6ea;
   border-radius: 10px;
@@ -1139,6 +1151,7 @@ textarea {
   font-size: 14px;
   color: var(--text-dark);
   background: var(--white);
+  text-overflow: ellipsis;
   outline: none;
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
