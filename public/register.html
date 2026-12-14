@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Register · KonvoKrew Madurai</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body class="register-body">
+    <header class="site-header site-header--solid">
+      <div class="container header-inner">
+        <a href="/" class="brand" aria-label="KonvoKrew Home">
+          <svg class="brand-icon" viewBox="0 0 32 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M5 4V30" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" />
+            <path d="M5 17L16 29" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round" />
+            <path d="M18.5 5L11 16.5H17.5L13.5 25L24.5 13H17.5L22 5H18.5Z" fill="#A6F700" />
+          </svg>
+          <span>KonvoKrew</span>
+        </a>
+
+        <a href="/" class="back-home-link">← Back to home</a>
+      </div>
+    </header>
+
+    <main class="register-main">
+      <div class="container register-layout">
+        <section class="register-card">
+          <div class="eyebrow">REGISTRATION</div>
+          <h1 class="register-title">Reserve your spot</h1>
+
+          <form id="registerForm" novalidate>
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="eventSelect">Event date &amp; time</label>
+                <select id="eventSelect" name="eventId" required>
+                  <option value="">[Select upcoming event]</option>
+                </select>
+              </div>
+
+              <div class="form-field">
+                <label for="genderSelect">Gender (slots available)</label>
+                <select id="genderSelect" name="gender" required>
+                  <option value="Male">Male · [X] slots left</option>
+                  <option value="Female">Female · [X] slots left</option>
+                </select>
+              </div>
+
+              <div class="form-field">
+                <label for="peopleCount">Seat count (1 per participant)</label>
+                <input id="peopleCount" name="peopleCount" type="number" min="1" max="1" value="1" readonly required />
+              </div>
+
+              <div class="form-field">
+                <label for="fullName">Name</label>
+                <input id="fullName" name="name" type="text" required />
+              </div>
+
+              <div class="form-field">
+                <label for="dobInput">Date of birth</label>
+                <input id="dobInput" name="dob" type="date" required />
+              </div>
+
+              <div class="form-field">
+                <label for="instagramId">Instagram ID</label>
+                <input
+                  id="instagramId"
+                  name="instagramId"
+                  type="text"
+                  placeholder="@your_id (include . and _)"
+                />
+              </div>
+
+              <div class="form-field">
+                <label for="emailInput">Email address</label>
+                <input id="emailInput" name="email" type="email" required />
+              </div>
+
+              <div class="form-field">
+                <label for="whatsappInput">WhatsApp number</label>
+                <input id="whatsappInput" name="whatsapp" type="tel" required />
+              </div>
+
+              <div class="form-field">
+                <label for="locationInput">Complete residential address</label>
+                <input
+                  id="locationInput"
+                  name="location"
+                  type="text"
+                  placeholder="House No, Street, City, District, State, PIN"
+                  required
+                />
+              </div>
+
+              <div class="form-field">
+                <label for="occupationInput">Occupation</label>
+                <input id="occupationInput" name="occupation" type="text" required />
+              </div>
+            </div>
+
+            <label class="checkbox-row" for="agreeCheck">
+              <input id="agreeCheck" name="agreed" type="checkbox" required />
+              <span>I agree to the meetup rules and refund policy</span>
+            </label>
+
+            <div class="form-feedback" id="formFeedback" role="alert"></div>
+
+            <button type="submit" class="btn-indigo-full register-submit-btn" id="submitBtn">
+              Confirm registration
+            </button>
+          </form>
+
+          <a href="/admin/login" class="btn-admin-outline register-admin-btn">
+            Admin
+          </a>
+        </section>
+
+        <aside class="register-sidebar">
+          <div class="your-event-card">
+            <div class="eyebrow eyebrow--lime" id="sidebarCycleName">YOUR EVENT</div>
+            <h2 class="your-event-name" id="sidebarEventName">[EVENT NAME]</h2>
+            <p class="your-event-meta" id="sidebarEventMeta">[DATE, TIME] · [VENUE, MADURAI]</p>
+            <p class="your-event-desc" id="sidebarEventDesc"></p>
+            <div class="your-event-fee-row">
+              <span>Registration Fee</span>
+              <strong id="sidebarEventFee">₹499</strong>
+            </div>
+            <div class="your-event-slots-live" id="sidebarSlotsLive"></div>
+          </div>
+
+          <div class="cancel-refund-card">
+            <h3 class="cancel-refund-title">Cancel and get refunded</h3>
+            <div class="cancel-refund-row">
+              <span>6 to 5 days</span>
+              <strong>100%</strong>
+            </div>
+            <div class="cancel-refund-row">
+              <span>4 to 3 days</span>
+              <strong>50%</strong>
+            </div>
+            <div class="cancel-refund-row">
+              <span>2 days</span>
+              <strong>25%</strong>
+            </div>
+            <div class="cancel-refund-row">
+              <span>1 day or day-of</span>
+              <strong>None</strong>
+            </div>
+          </div>
+
+          <div class="cancel-refund-card">
+            <h3 class="cancel-refund-title" style="margin-bottom: 8px;">Check registration status</h3>
+            <p style="font-size: 12.5px; color: #5c5775; margin-bottom: 12px;">
+              Enter your Registration ID or Confirmation ID to check Admin Review, Waiting List position, or Confirmation details.
+            </p>
+            <form id="statusLookupForm" class="status-lookup-form">
+              <input
+                id="lookupQueryInput"
+                type="text"
+                class="status-lookup-input"
+                placeholder="Registration ID (e.g. KK-... or KKC-...)"
+                required
+              />
+              <input
+                id="lookupContactInput"
+                type="text"
+                class="status-lookup-input"
+                placeholder="Mobile or Email (optional)"
+              />
+              <button type="submit" class="btn-indigo-full" style="margin-top: 4px; padding: 10px 16px;">
+                Check Status
+              </button>
+            </form>
+            <div id="statusLookupResult" class="status-lookup-result" style="display: none;"></div>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <a href="/" class="brand">
+              <svg class="brand-icon" viewBox="0 0 32 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M5 4V30" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" />
+                <path d="M5 17L16 29" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round" />
+                <path d="M18.5 5L11 16.5H17.5L13.5 25L24.5 13H17.5L22 5H18.5Z" fill="#A6F700" />
+              </svg>
+              <span>KonvoKrew</span>
+            </a>
+            <p class="footer-desc">
+              Madurai's community for turning strangers into friends through meetups, games and
+              real-world connections.
+            </p>
+            <div class="footer-heading footer-follow">FOLLOW US</div>
+            <div class="social-circles">
+              <a href="https://instagram.com/konvokrew" target="_blank" rel="noopener" class="social-circle" aria-label="Instagram">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="2" width="20" height="20" rx="5" />
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                </svg>
+              </a>
+              <a href="https://chat.whatsapp.com/HFOQZqPIKot7o7bdRVqOmK" target="_blank" rel="noopener noreferrer" class="social-circle" aria-label="WhatsApp">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+                </svg>
+              </a>
+              <a href="https://youtube.com" target="_blank" rel="noopener" class="social-circle" aria-label="YouTube">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="5" width="20" height="14" rx="4" />
+                  <polygon points="10 9 16 12 10 15 10 9" fill="currentColor" />
+                </svg>
+              </a>
+              <a href="https://linkedin.com" target="_blank" rel="noopener" class="social-circle" aria-label="LinkedIn">
+                <span style="font-size: 13px; font-weight: 700;">in</span>
+              </a>
+            </div>
+          </div>
+
+          <div>
+            <div class="footer-heading">EVENTS</div>
+            <ul class="footer-links">
+              <li><a href="/register?format=Hello+Strangers">Hello Strangers</a></li>
+              <li><a href="/register?format=Cinepile+Strangers">Cinepile Strangers</a></li>
+              <li><a href="/register?format=Social+%26+Turf+Meetups">Social &amp; Turf Meetups</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <div class="footer-heading">COMPANY</div>
+            <ul class="footer-links">
+              <li><a href="/#vision">About us</a></li>
+              <li><a href="/register">Register for a meetup</a></li>
+              <li><a href="/#rules">Rules &amp; refund policy</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <div class="footer-heading">CONTACT</div>
+            <ul class="footer-links">
+              <li><a href="mailto:konvokrew@gmail.com">konvokrew@gmail.com</a></li>
+              <li><a href="https://instagram.com/konvokrew" target="_blank" rel="noopener">Instagram: @konvokrew</a></li>
+              <li>Madurai, Tamil Nadu</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <div>© 2026 KonvoKrew · Madurai. All rights reserved.</div>
+          <div class="footer-credit">
+            <span>Designed &amp; developed by <strong>Rajarajan</strong> |</span>
+            <a href="mailto:rajarajanmohanraj8@gmail.com" class="footer-credit-email">rajarajanmohanraj8@gmail.com</a>
+            <a href="mailto:rajarajanmohanraj8@gmail.com" class="btn-lime-sm">Contact for work</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="/register.js"></script>
+  </body>
+</html>

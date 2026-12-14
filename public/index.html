@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KonvoKrew · Madurai Weekly Meetups</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="hero-wrapper">
+      <header class="site-header">
+        <div class="container header-inner">
+          <a href="/" class="brand" aria-label="KonvoKrew Home">
+            <svg class="brand-icon" viewBox="0 0 32 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M5 4V30" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" />
+              <path d="M5 17L16 29" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round" />
+              <path d="M18.5 5L11 16.5H17.5L13.5 25L24.5 13H17.5L22 5H18.5Z" fill="#A6F700" />
+            </svg>
+            <span>KonvoKrew</span>
+          </a>
+
+          <nav class="nav-links" aria-label="Primary Navigation">
+            <a href="#events">Events</a>
+            <a href="#vision">About</a>
+            <a href="#stories">Blog</a>
+            <a href="/register">Register now</a>
+            <a href="#rules">Rules &amp; refunds</a>
+            <a href="/register" class="nav-cta">Book a spot</a>
+          </nav>
+
+          <button
+            type="button"
+            class="mobile-menu-btn"
+            id="mobileMenuBtn"
+            aria-label="Toggle navigation menu"
+            aria-expanded="false"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+              <line x1="4" y1="7" x2="20" y2="7" />
+              <line x1="4" y1="12" x2="20" y2="12" />
+              <line x1="4" y1="17" x2="20" y2="17" />
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="mobile-nav-drawer" id="mobileNavDrawer">
+        <a href="#events">Events</a>
+        <a href="#vision">About</a>
+        <a href="#stories">Blog</a>
+        <a href="/register">Register now</a>
+        <a href="#rules">Rules &amp; refunds</a>
+        <a href="/register" class="nav-cta">Book a spot</a>
+      </div>
+
+      <section class="hero-section">
+        <div class="container hero-grid">
+          <div>
+            <h1 class="hero-title">Madurai<br />Weekly Meetups</h1>
+            <p class="hero-tagline">Strangers today.<br />Friends for real.</p>
+            <p class="hero-desc">
+              KonvoKrew brings people together in Madurai through interactive meetups, social games
+              and group activities, so you can step out of your comfort zone and meet people who get
+              you.
+            </p>
+            <div class="hero-actions">
+              <a href="/register" class="btn-lime">Book your spot</a>
+              <a href="#events" class="btn-outline-white">See signature events</a>
+            </div>
+          </div>
+
+          <div class="next-meetup-card" id="next-meetup">
+            <div class="meetup-photo-box" id="heroPhotoBox">
+              <span class="meetup-photo-placeholder">[ Photo: KonvoKrew meetup in Madurai ]</span>
+            </div>
+
+            <div class="next-meetup-body">
+              <div class="eyebrow" id="heroCycleEyebrow">NEXT MEETUP</div>
+              <h2 class="next-meetup-title" id="heroEventTitle">[EVENT NAME] · [DATE, TIME]</h2>
+              <p class="next-meetup-venue" id="heroEventVenue">[VENUE, MADURAI]</p>
+
+              <div class="slots-grid">
+                <div class="slot-box">
+                  <div class="slot-label">Male slots</div>
+                  <div class="slot-value" id="heroMaleSlots">[X] left</div>
+                </div>
+                <div class="slot-box">
+                  <div class="slot-label">Female slots</div>
+                  <div class="slot-value" id="heroFemaleSlots">[X] left</div>
+                </div>
+              </div>
+
+              <a href="/register" id="heroRegisterBtn" class="btn-indigo-full">Register now</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section class="stats-section">
+      <div class="container stats-grid">
+        <div class="stat-item">
+          <div class="stat-icon-circle">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="18" rx="2" />
+              <line x1="16" y1="2" x2="16" y2="6" />
+              <line x1="8" y1="2" x2="8" y2="6" />
+              <line x1="3" y1="10" x2="21" y2="10" />
+            </svg>
+          </div>
+          <div class="stat-value">Weekly</div>
+          <div class="stat-label">meetups</div>
+        </div>
+
+        <div class="stat-item">
+          <div class="stat-icon-circle">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9" />
+              <polyline points="12 7 12 12 15.5 13.5" />
+            </svg>
+          </div>
+          <div class="stat-value">6 days</div>
+          <div class="stat-label">bookings open before each event</div>
+        </div>
+
+        <div class="stat-item">
+          <div class="stat-icon-circle">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9" />
+              <polygon points="12 7.5 13.4 10.4 16.6 10.9 14.3 13.1 14.8 16.3 12 14.8 9.2 16.3 9.7 13.1 7.4 10.9 10.6 10.4 12 7.5" />
+            </svg>
+          </div>
+          <div class="stat-value">3</div>
+          <div class="stat-label">signature event formats</div>
+        </div>
+
+        <div class="stat-item">
+          <div class="stat-icon-circle">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
+              <circle cx="12" cy="10" r="2.8" />
+            </svg>
+          </div>
+          <div class="stat-value">Madurai</div>
+          <div class="stat-label">our home city</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="signature-section" id="events">
+      <div class="container">
+        <div class="eyebrow">SIGNATURE EVENTS</div>
+        <h2 class="section-title">Pick your kind of hello</h2>
+
+        <div class="signature-grid">
+          <article class="signature-card">
+            <div class="signature-art">
+              <svg viewBox="0 0 260 130" width="240" height="120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="65" y="14" width="44" height="22" rx="11" fill="#6D9B16" />
+                <text x="87" y="29" text-anchor="middle" fill="#160C3C" font-size="11" font-weight="700" font-family="Inter, sans-serif">Hi!</text>
+                <circle cx="87" cy="56" r="13" fill="#FFFFFF" />
+                <path d="M62 102C62 86 73 76 87 76C101 76 112 86 112 102H62Z" fill="#FFFFFF" />
+
+                <rect x="148" y="14" width="52" height="22" rx="11" fill="#FFFFFF" />
+                <text x="174" y="29" text-anchor="middle" fill="#160C3C" font-size="11" font-weight="700" font-family="Inter, sans-serif">Hey!</text>
+                <circle cx="174" cy="56" r="13" fill="#A6F700" />
+                <path d="M149 102C149 86 160 76 174 76C188 76 199 86 199 102H149Z" fill="#A6F700" />
+              </svg>
+            </div>
+            <h3 class="signature-title">Hello Strangers</h3>
+            <p class="signature-desc">
+              An introductory meetup to meet new people and build connections.
+            </p>
+            <a href="/register?format=Hello+Strangers" class="text-arrow-link">Book this event →</a>
+          </article>
+
+          <article class="signature-card">
+            <div class="signature-art">
+              <svg viewBox="0 0 260 130" width="240" height="120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="48" cy="36" r="3.5" fill="#5F7E2A" />
+                <circle cx="212" cy="46" r="3.5" fill="#FFFFFF" />
+                <circle cx="198" cy="96" r="3.5" fill="#7AB818" />
+
+                <g transform="rotate(-14 95 45)">
+                  <rect x="86" y="28" width="88" height="17" rx="4" fill="#A6F700" />
+                  <path d="M98 28L91 45H101L108 28H98Z" fill="#221361" />
+                  <path d="M122 28L115 45H125L132 28H122Z" fill="#221361" />
+                  <path d="M146 28L139 45H149L156 28H146Z" fill="#221361" />
+                </g>
+
+                <rect x="88" y="54" width="86" height="52" rx="7" fill="#FFFFFF" />
+                <rect x="106" y="70" width="50" height="4.5" rx="2.25" fill="#221361" />
+                <rect x="106" y="84" width="50" height="4.5" rx="2.25" fill="#221361" />
+              </svg>
+            </div>
+            <h3 class="signature-title">Cinepile Strangers</h3>
+            <p class="signature-desc">
+              A cinema-themed gathering where people share their love for movies and discuss their
+              tastes.
+            </p>
+            <a href="/register?format=Cinepile+Strangers" class="text-arrow-link">Book this event →</a>
+          </article>
+
+          <article class="signature-card">
+            <div class="signature-art">
+              <svg viewBox="0 0 260 130" width="260" height="130" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="0" y="99" width="260" height="31" fill="#2D1D7C" />
+                <path d="M36 99V56H74V99" stroke="#FFFFFF" stroke-width="3.5" />
+                <path d="M186 99V56H224V99" stroke="#FFFFFF" stroke-width="3.5" />
+                <circle cx="130" cy="46" r="18" fill="#FFFFFF" />
+                <polygon points="130,36 139,43 136,53 124,53 121,43" fill="#221361" />
+                <ellipse cx="130" cy="112" rx="16" ry="4" fill="#170C46" />
+              </svg>
+            </div>
+            <h3 class="signature-title">Social &amp; Turf Meetups</h3>
+            <p class="signature-desc">
+              Fun-filled gatherings with team games and physical activities.
+            </p>
+            <a href="/register?format=Social+%26+Turf+Meetups" class="text-arrow-link">Book this event →</a>
+          </article>
+        </div>
+
+        <div class="live-sessions-wrap" id="liveSessionsWrap">
+          <div class="section-header-split" style="margin-top: 46px;">
+            <div>
+              <div class="eyebrow" id="activeCycleEyebrow">CURRENT EVENT CYCLE · LIVE SEAT AVAILABILITY</div>
+              <h3 class="section-title" style="font-size: clamp(22px, 2.5vw, 28px);" id="activeCycleTitle">3 Meetup Sessions</h3>
+            </div>
+            <a href="/register" class="text-arrow-link">Register &amp; check status →</a>
+          </div>
+          <div class="cards-3-grid live-sessions-grid" id="liveSessionsGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="past-section" id="past-events">
+      <div class="container">
+        <div class="section-header-split">
+          <div>
+            <div class="eyebrow">PAST EVENTS</div>
+            <h2 class="section-title">Moments from our meetups</h2>
+          </div>
+          <a href="#past-events" id="viewAllPastBtn" class="text-arrow-link">View all past events →</a>
+        </div>
+
+        <div class="cards-3-grid" id="pastEventsGrid"></div>
+      </div>
+    </section>
+
+    <section class="stories-section" id="stories">
+      <div class="container">
+        <div class="centered-header">
+          <div class="eyebrow">STRANGER STORIES</div>
+          <h2 class="section-title">Hear it from people who came as strangers</h2>
+          <p class="section-subtitle">Short video reviews from KonvoKrew meetups in Madurai.</p>
+        </div>
+
+        <div class="cards-3-grid stories-grid" id="storiesGrid"></div>
+
+        <p class="stories-footer-cta">
+          Met your people at a meetup?
+          <a href="mailto:konvokrew@gmail.com?subject=My%20KonvoKrew%20Video%20Review">Send us your video review →</a>
+        </p>
+      </div>
+    </section>
+
+    <section class="vision-section" id="vision">
+      <div class="container vision-grid">
+        <div>
+          <div class="eyebrow eyebrow--lime">OUR VISION</div>
+          <h2 class="vision-title">
+            A connected community where people from different backgrounds grow together.
+          </h2>
+          <p class="vision-desc">
+            We build a positive, inclusive space to create genuine friendships, encourage social
+            interaction and networking, and organise unique group experiences.
+          </p>
+        </div>
+
+        <div class="pillars-grid">
+          <div class="pillar-card">Connection</div>
+          <div class="pillar-card">Inclusivity</div>
+          <div class="pillar-card">Friendship</div>
+          <div class="pillar-card">Trust</div>
+          <div class="pillar-card">Creativity</div>
+          <div class="pillar-card pillar-card--active">Community</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="board-section" id="board">
+      <div class="container">
+        <div class="centered-header">
+          <div class="eyebrow">KONVOKREW COMMUNITY</div>
+          <h2 class="section-title">Meet the board</h2>
+          <p class="section-subtitle">The people building a connected community in Madurai.</p>
+        </div>
+
+        <div class="cards-3-grid" id="boardGrid"></div>
+      </div>
+    </section>
+
+    <section class="rules-section" id="rules">
+      <div class="container rules-grid">
+        <div>
+          <div class="eyebrow">MEETUP RULES</div>
+          <h2 class="section-title">Safe, respectful, genuine</h2>
+          <div class="rules-list">
+            <p>
+              <strong>Respect personal boundaries.</strong> Harassment, unwanted advances or intrusive
+              behaviour will not be tolerated.
+            </p>
+            <p>
+              <strong>Use the meetup for its intended purpose only.</strong> No solicitation,
+              exploitation or inappropriate activity.
+            </p>
+            <p>
+              <strong>Maintain a safe and inclusive environment.</strong> Be courteous, honest and
+              considerate.
+            </p>
+          </div>
+          <p class="rules-note">
+            KonvoKrew may remove any participant who violates these guidelines, without a refund.
+          </p>
+        </div>
+
+        <div class="refund-card">
+          <div class="refund-card-header">Refund policy</div>
+          <div class="refund-rows">
+            <div class="refund-row">
+              <span>6 to 5 days before</span>
+              <strong>100%</strong>
+            </div>
+            <div class="refund-row">
+              <span>4 to 3 days before</span>
+              <strong>50%</strong>
+            </div>
+            <div class="refund-row">
+              <span>2 days before</span>
+              <strong>25%</strong>
+            </div>
+            <div class="refund-row">
+              <span>1 day before</span>
+              <strong>No refund</strong>
+            </div>
+            <div class="refund-row">
+              <span>Day of the event</span>
+              <strong>No refund</strong>
+            </div>
+          </div>
+          <div class="refund-card-footer">
+            Calculated from the event date and time. Refunds go to the original payment method.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-banner-section">
+      <div class="container">
+        <div class="cta-banner">
+          <h2 class="cta-banner-title">Ready to meet your people in Madurai?</h2>
+          <p class="cta-banner-sub">Come alone. Leave with new friends.</p>
+          <a href="/register" class="btn-indigo-pill">Find your next event</a>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <a href="/" class="brand">
+              <svg class="brand-icon" viewBox="0 0 32 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M5 4V30" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" />
+                <path d="M5 17L16 29" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round" />
+                <path d="M18.5 5L11 16.5H17.5L13.5 25L24.5 13H17.5L22 5H18.5Z" fill="#A6F700" />
+              </svg>
+              <span>KonvoKrew</span>
+            </a>
+            <p class="footer-desc">
+              Madurai's community for turning strangers into friends through meetups, games and
+              real-world connections.
+            </p>
+            <div class="footer-heading footer-follow">FOLLOW US</div>
+            <div class="social-circles">
+              <a href="https://instagram.com/konvokrew" target="_blank" rel="noopener" class="social-circle" aria-label="Instagram">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="2" width="20" height="20" rx="5" />
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                </svg>
+              </a>
+              <a href="https://chat.whatsapp.com/HFOQZqPIKot7o7bdRVqOmK" target="_blank" rel="noopener noreferrer" class="social-circle" aria-label="WhatsApp">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+                </svg>
+              </a>
+              <a href="https://youtube.com" target="_blank" rel="noopener" class="social-circle" aria-label="YouTube">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="5" width="20" height="14" rx="4" />
+                  <polygon points="10 9 16 12 10 15 10 9" fill="currentColor" />
+                </svg>
+              </a>
+              <a href="https://linkedin.com" target="_blank" rel="noopener" class="social-circle" aria-label="LinkedIn">
+                <span style="font-size: 13px; font-weight: 700;">in</span>
+              </a>
+            </div>
+          </div>
+
+          <div>
+            <div class="footer-heading">EVENTS</div>
+            <ul class="footer-links">
+              <li><a href="/register?format=Hello+Strangers">Hello Strangers</a></li>
+              <li><a href="/register?format=Cinepile+Strangers">Cinepile Strangers</a></li>
+              <li><a href="/register?format=Social+%26+Turf+Meetups">Social &amp; Turf Meetups</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <div class="footer-heading">COMPANY</div>
+            <ul class="footer-links">
+              <li><a href="#vision">About us</a></li>
+              <li><a href="/register">Register for a meetup</a></li>
+              <li><a href="#rules">Rules &amp; refund policy</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <div class="footer-heading">CONTACT</div>
+            <ul class="footer-links">
+              <li><a href="mailto:konvokrew@gmail.com">konvokrew@gmail.com</a></li>
+              <li><a href="https://instagram.com/konvokrew" target="_blank" rel="noopener">Instagram: @konvokrew</a></li>
+              <li>Madurai, Tamil Nadu</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <div>© 2026 KonvoKrew · Madurai. All rights reserved.</div>
+          <div class="footer-credit">
+            <span>Designed &amp; developed by <strong>Rajarajan</strong> |</span>
+            <a href="mailto:rajarajanmohanraj8@gmail.com" class="footer-credit-email">rajarajanmohanraj8@gmail.com</a>
+            <a href="mailto:rajarajanmohanraj8@gmail.com" class="btn-lime-sm">Contact for work</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Modal for Past Events Archive / Video Story Playback -->
+    <div class="modal-backdrop" id="contentModal" role="dialog" aria-modal="true" aria-hidden="true">
+      <div class="modal-box">
+        <div class="modal-head">
+          <h3 id="modalTitle" style="font-size: 20px; font-weight: 700;"></h3>
+          <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Close modal">×</button>
+        </div>
+        <div id="modalBody"></div>
+      </div>
+    </div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

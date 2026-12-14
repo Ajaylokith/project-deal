@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard · KonvoKrew Madurai</title>
+    <link rel="stylesheet" href="/admin.css" />
+  </head>
+  <body class="admin-app-body">
+    <div class="admin-shell">
+      <!-- Mobile Sidebar Backdrop -->
+      <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+      <!-- Left Sidebar Navigation -->
+      <aside class="admin-sidebar" id="adminSidebar" aria-label="Admin Navigation">
+        <div class="sidebar-brand-row">
+          <a href="/" class="admin-brand">
+            <svg width="24" height="26" viewBox="0 0 32 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M5 4V30" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" />
+              <path d="M5 17L16 29" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round" />
+              <path d="M18.5 5L11 16.5H17.5L13.5 25L24.5 13H17.5L22 5H18.5Z" fill="#A6F700" />
+            </svg>
+            <span>KonvoKrew</span>
+          </a>
+          <span class="admin-badge">Admin</span>
+        </div>
+
+        <nav class="sidebar-nav">
+          <button type="button" class="sidebar-link active" data-section="dashboardSection">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="9" rx="1.5" />
+              <rect x="14" y="3" width="7" height="5" rx="1.5" />
+              <rect x="14" y="12" width="7" height="9" rx="1.5" />
+              <rect x="3" y="16" width="7" height="5" rx="1.5" />
+            </svg>
+            <span>Dashboard</span>
+          </button>
+
+          <button type="button" class="sidebar-link" data-section="eventsSection">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="18" rx="2" />
+              <line x1="16" y1="2" x2="16" y2="6" />
+              <line x1="8" y1="2" x2="8" y2="6" />
+              <line x1="3" y1="10" x2="21" y2="10" />
+            </svg>
+            <span>Manage Events</span>
+          </button>
+
+          <button type="button" class="sidebar-link" data-section="participantsSection">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+              <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+            </svg>
+            <span>Participants</span>
+          </button>
+
+          <button type="button" class="sidebar-link" data-section="waitlistSection">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10" />
+              <polyline points="12 6 12 12 16 14" />
+            </svg>
+            <span>Waiting List</span>
+          </button>
+
+          <button type="button" class="sidebar-link" data-section="historySection">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 3v5h5" />
+              <path d="M3.05 13A9 9 0 1 0 6 5.3L3 8" />
+              <path d="M12 7v5l4 2" />
+            </svg>
+            <span>Event History</span>
+          </button>
+
+          <button type="button" class="sidebar-link" data-section="gallerySection">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="2" />
+              <circle cx="8.5" cy="8.5" r="1.5" />
+              <polyline points="21 15 16 10 5 21" />
+            </svg>
+            <span>Moments / Gallery</span>
+          </button>
+
+          <button type="button" class="sidebar-link sidebar-link--logout" id="sidebarLogoutBtn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+              <polyline points="16 17 21 12 16 7" />
+              <line x1="21" y1="12" x2="9" y2="12" />
+            </svg>
+            <span>Logout</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <div class="admin-user-chip">
+            <span class="user-dot"></span>
+            <div>
+              <div class="user-chip-name" id="adminUsernameBadge">admin</div>
+              <div class="user-chip-role">Authorized Admin</div>
+            </div>
+          </div>
+          <a href="/" target="_blank" rel="noopener" class="sidebar-view-site">
+            View Public Website ↗
+          </a>
+        </div>
+      </aside>
+
+      <!-- Main Workspace -->
+      <div class="admin-main-wrap">
+        <header class="admin-topbar">
+          <div class="topbar-left">
+            <button
+              type="button"
+              class="mobile-sidebar-btn"
+              id="mobileSidebarBtn"
+              aria-label="Open navigation menu"
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                <line x1="4" y1="7" x2="20" y2="7" />
+                <line x1="4" y1="12" x2="20" y2="12" />
+                <line x1="4" y1="17" x2="20" y2="17" />
+              </svg>
+            </button>
+            <div>
+              <div class="eyebrow" id="topbarEyebrow">ADMIN OVERVIEW</div>
+              <h1 class="topbar-title" id="topbarTitle">Dashboard</h1>
+            </div>
+          </div>
+
+          <div class="topbar-actions">
+            <button type="button" class="btn btn-outline btn-sm" id="refreshAllBtn">
+              Refresh Data
+            </button>
+            <button type="button" class="btn btn-indigo btn-sm" id="openSettingsModalBtn">
+              Site &amp; Security
+            </button>
+          </div>
+        </header>
+
+        <main class="admin-content">
+          <!-- SECTION 1: DASHBOARD -->
+          <section class="admin-section active" id="dashboardSection">
+            <div class="cycle-banner-card" id="activeCycleBanner">
+              <div>
+                <div class="eyebrow" style="color: #a6f700;">ACTIVE EVENT CYCLE</div>
+                <h2 id="activeCycleBannerName" style="color: #ffffff; font-size: 20px; margin-top: 2px;">Loading cycle...</h2>
+                <p id="activeCycleBannerSub" style="color: #dad6ef; font-size: 13px; margin-top: 2px;"></p>
+              </div>
+              <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center;">
+                <button type="button" class="btn btn-lime" id="openNewCycleModalBtn">
+                  Complete Current Cycle &amp; Create New Cycle
+                </button>
+              </div>
+            </div>
+
+            <div class="kpi-grid kpi-grid--6" id="dashboardKpiGrid"></div>
+
+            <div class="panel-card">
+              <div class="panel-head">
+                <div>
+                  <div class="eyebrow">SESSION DASHBOARDS</div>
+                  <h2>3 Meetup Sessions Overview</h2>
+                </div>
+                <button type="button" class="btn btn-outline btn-sm" data-goto-section="eventsSection">
+                  Edit Meetups →
+                </button>
+              </div>
+              <div class="meetup-dashboards-grid" id="meetupDashboardsGrid"></div>
+            </div>
+
+            <div class="dashboard-two-col">
+              <div class="panel-card">
+                <div class="panel-head">
+                  <div>
+                    <div class="eyebrow">RECENT ACTIVITY</div>
+                    <h2>Recent Registrations</h2>
+                  </div>
+                  <button type="button" class="btn btn-outline btn-sm" data-goto-section="participantsSection">
+                    View All Participants →
+                  </button>
+                </div>
+
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>ID</th>
+                        <th>Participant</th>
+                        <th>Gender</th>
+                        <th>Meetup</th>
+                        <th>Payment</th>
+                        <th>Reg. Status</th>
+                      </tr>
+                    </thead>
+                    <tbody id="recentRegistrationsTbody"></tbody>
+                  </table>
+                </div>
+                <div class="reg-mobile-list" id="recentRegistrationsMobile"></div>
+              </div>
+
+              <div class="panel-card">
+                <div class="panel-head">
+                  <div>
+                    <div class="eyebrow">LIVE CAPACITY</div>
+                    <h2>Session Slot Occupancy</h2>
+                  </div>
+                  <button type="button" class="btn btn-outline btn-sm" data-goto-section="waitlistSection">
+                    Waiting List →
+                  </button>
+                </div>
+                <div class="occupancy-list" id="dashboardOccupancyList"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- SECTION 2: MANAGE EVENTS -->
+          <section class="admin-section" id="eventsSection">
+            <div class="panel-card">
+              <div class="panel-head">
+                <div>
+                  <div class="eyebrow">SCHEDULE, FEES &amp; SLOTS</div>
+                  <h2>Manage 3 Meetup Sessions</h2>
+                </div>
+                <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                  <button type="button" class="btn btn-outline btn-sm" id="eventsNewCycleBtn">
+                    Complete Current Cycle &amp; Create New Cycle
+                  </button>
+                  <button type="button" class="btn btn-lime" id="toggleNewEventFormBtn" style="display:none;">
+                    + Add New Event
+                  </button>
+                </div>
+              </div>
+
+              <form id="newEventForm" class="inline-create-box" style="display: none;">
+                <div class="inline-create-head">
+                  <h3>Create Upcoming Event</h3>
+                  <button type="button" class="btn btn-outline btn-sm" id="cancelNewEventBtn">Cancel</button>
+                </div>
+                <div class="form-grid-3">
+                  <div class="field-group">
+                    <label for="newEvFormat">Event Category / Format</label>
+                    <select id="newEvFormat" class="select">
+                      <option value="Hello Strangers">Hello Strangers</option>
+                      <option value="Cinepile Strangers">Cinepile Strangers</option>
+                      <option value="Social & Turf Meetups">Social &amp; Turf Meetups</option>
+                    </select>
+                  </div>
+                  <div class="field-group">
+                    <label for="newEvName">Event Name</label>
+                    <input id="newEvName" type="text" class="input" placeholder="e.g. Hello Strangers Vol. 5" required />
+                  </div>
+                  <div class="field-group">
+                    <label for="newEvDateTime">Date &amp; Time</label>
+                    <input id="newEvDateTime" type="text" class="input" placeholder="e.g. Sat, 20 Dec · 6:00 PM" required />
+                  </div>
+                  <div class="field-group">
+                    <label for="newEvVenue">Venue</label>
+                    <input id="newEvVenue" type="text" class="input" placeholder="e.g. KK Nagar, Madurai" required />
+                  </div>
+                  <div class="field-group">
+                    <label for="newEvMaleSlots">Male Slots Total</label>
+                    <input id="newEvMaleSlots" type="number" class="input" value="15" min="0" required />
+                  </div>
+                  <div class="field-group">
+                    <label for="newEvFemaleSlots">Female Slots Total</label>
+                    <input id="newEvFemaleSlots" type="number" class="input" value="15" min="0" required />
+                  </div>
+                </div>
+                <div class="inline-create-actions">
+                  <label class="checkbox-inline">
+                    <input type="checkbox" id="newEvFeatured" />
+                    Feature as Next Meetup on Home Hero
+                  </label>
+                  <button type="submit" class="btn btn-indigo">Create Event</button>
+                </div>
+              </form>
+
+              <div class="editor-grid" id="eventsEditorGrid"></div>
+            </div>
+          </section>
+
+          <!-- SECTION 3: PARTICIPANTS MANAGEMENT -->
+          <section class="admin-section" id="participantsSection">
+            <div class="panel-card">
+              <div class="panel-head">
+                <div>
+                  <div class="eyebrow">REGISTRATION DATABASE</div>
+                  <h2>Participants Management</h2>
+                </div>
+                <div class="pdf-toolbar">
+                  <button type="button" class="btn btn-lime btn-sm" id="downloadAllPdfBtn">
+                    All Participants PDF
+                  </button>
+                  <button type="button" class="btn btn-indigo btn-sm" id="downloadConfirmedPdfBtn">
+                    Confirmed PDF
+                  </button>
+                  <button type="button" class="btn btn-outline btn-sm" id="downloadMalePdfBtn">
+                    Male PDF
+                  </button>
+                  <button type="button" class="btn btn-outline btn-sm" id="downloadFemalePdfBtn">
+                    Female PDF
+                  </button>
+                  <button type="button" class="btn btn-outline btn-sm" id="downloadWaitlistPdfBtn">
+                    Waiting List PDF
+                  </button>
+                  <button type="button" class="btn btn-outline btn-sm" id="downloadEventPdfBtn">
+                    <span id="downloadPdfBtnLabel">Selected Meetup PDF</span>
+                  </button>
+                  <button type="button" class="btn btn-outline btn-sm" id="exportCsvBtn">
+                    Export CSV
+                  </button>
+                </div>
+              </div>
+
+              <!-- Occupancy Summary Bar -->
+              <div class="occupancy-summary-strip" id="participantsOccupancyBar"></div>
+
+              <!-- Search & Filters -->
+              <div class="filters-bar participants-filters">
+                <input
+                  type="search"
+                  id="searchInput"
+                  class="input"
+                  placeholder="Search ID, name, email, mobile, address, or payment ID..."
+                />
+                <select id="filterEvent" class="select">
+                  <option value="">All Meetups (1, 2 &amp; 3)</option>
+                </select>
+                <select id="filterGender" class="select">
+                  <option value="">All Genders</option>
+                  <option value="Male">Male Participants</option>
+                  <option value="Female">Female Participants</option>
+                </select>
+                <select id="filterStatus" class="select">
+                  <option value="">All Statuses</option>
+                  <option value="Payment Successful">Payment Successful</option>
+                  <option value="Pending Admin Approval">Pending Admin Approval</option>
+                  <option value="Waiting List">Waiting List</option>
+                  <option value="Confirmed">Confirmed</option>
+                  <option value="Payment Pending">Payment Pending</option>
+                  <option value="cancelled">Cancelled / Rejected</option>
+                </select>
+                <button type="button" class="btn btn-outline" id="clearFiltersBtn">Reset</button>
+              </div>
+
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Participant ID</th>
+                      <th>Participant Name</th>
+                      <th>Email</th>
+                      <th>Mobile Number</th>
+                      <th>Gender</th>
+                      <th>Selected Meetup</th>
+                      <th>Payment Status</th>
+                      <th>Registration Status</th>
+                      <th>Reg. Date</th>
+                      <th>Residential Address</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="registrationsTbody"></tbody>
+                </table>
+              </div>
+
+              <div class="reg-mobile-list" id="registrationsMobileList"></div>
+            </div>
+          </section>
+
+          <!-- SECTION 3B: WAITING LIST MANAGEMENT -->
+          <section class="admin-section" id="waitlistSection">
+            <div class="panel-card">
+              <div class="panel-head">
+                <div>
+                  <div class="eyebrow">QUEUE &amp; PROMOTION</div>
+                  <h2>Waiting List Management</h2>
+                </div>
+                <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+                  <button type="button" class="btn btn-outline btn-sm" id="waitlistDownloadPdfBtn">
+                    Download Waiting List PDF
+                  </button>
+                  <button type="button" class="btn btn-lime" id="promoteSelectedWaitlistBtn" disabled>
+                    Promote to Confirmation
+                  </button>
+                </div>
+              </div>
+
+              <div class="occupancy-summary-strip" id="waitlistAvailabilityStrip"></div>
+
+              <div class="filters-bar" style="grid-template-columns: 1fr 1fr 1.2fr auto;">
+                <select id="waitlistFilterEvent" class="select">
+                  <option value="">All Meetups</option>
+                </select>
+                <select id="waitlistFilterGender" class="select">
+                  <option value="">All Genders</option>
+                  <option value="Male">Male</option>
+                  <option value="Female">Female</option>
+                </select>
+                <input
+                  type="search"
+                  id="waitlistSearchInput"
+                  class="input"
+                  placeholder="Search waiting list participant..."
+                />
+                <button type="button" class="btn btn-outline" id="waitlistResetBtn">Reset</button>
+              </div>
+
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th style="width:40px;">Select</th>
+                      <th>Pos #</th>
+                      <th>Participant ID</th>
+                      <th>Participant Name</th>
+                      <th>Gender</th>
+                      <th>Meetup &amp; Category Availability</th>
+                      <th>Contact</th>
+                      <th>Payment Record</th>
+                      <th>Reg. Date</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="waitlistTbody"></tbody>
+                </table>
+              </div>
+              <div class="reg-mobile-list" id="waitlistMobileList"></div>
+            </div>
+          </section>
+
+          <!-- SECTION 3C: EVENT HISTORY -->
+          <section class="admin-section" id="historySection">
+            <div class="panel-card">
+              <div class="panel-head">
+                <div>
+                  <div class="eyebrow">PERMANENT ARCHIVE</div>
+                  <h2>Completed Event Cycles &amp; History</h2>
+                </div>
+              </div>
+              <div class="cycles-history-grid" id="cyclesHistoryList"></div>
+            </div>
+
+            <div class="panel-card" id="historyDetailPanel" style="display: none;">
+              <div class="panel-head">
+                <div>
+                  <div class="eyebrow" id="historyCycleIdLabel">CYCLE ARCHIVE</div>
+                  <h2 id="historyCycleTitle">Historical Participants</h2>
+                </div>
+                <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                  <button type="button" class="btn btn-lime btn-sm" id="historyDownloadPdfBtn">
+                    Download Cycle PDF
+                  </button>
+                </div>
+              </div>
+
+              <div class="filters-bar" style="grid-template-columns: 1.4fr 1fr 0.8fr 0.9fr auto;">
+                <input
+                  type="search"
+                  id="historySearchInput"
+                  class="input"
+                  placeholder="Search historical participants by name, ID, mobile, email, address..."
+                />
+                <select id="historyFilterMeetup" class="select">
+                  <option value="">All Meetups in Cycle</option>
+                </select>
+                <select id="historyFilterGender" class="select">
+                  <option value="">All Genders</option>
+                  <option value="Male">Male</option>
+                  <option value="Female">Female</option>
+                </select>
+                <select id="historyFilterStatus" class="select">
+                  <option value="">All Statuses</option>
+                  <option value="Confirmed">Confirmed</option>
+                  <option value="Waiting List">Waiting List</option>
+                  <option value="Admin Review">Admin Review</option>
+                  <option value="Cancelled">Cancelled</option>
+                </select>
+                <button type="button" class="btn btn-outline" id="historyResetBtn">Reset</button>
+              </div>
+
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Cycle / Meetup</th>
+                      <th>Participant</th>
+                      <th>Gender</th>
+                      <th>Contact Details</th>
+                      <th>Residential Address</th>
+                      <th>Payment Status</th>
+                      <th>Reg. Status</th>
+                      <th>Confirmation ID</th>
+                      <th>Reg. Date</th>
+                    </tr>
+                  </thead>
+                  <tbody id="historyParticipantsTbody"></tbody>
+                </table>
+              </div>
+              <div class="reg-mobile-list" id="historyParticipantsMobile"></div>
+            </div>
+          </section>
+
+          <!-- SECTION 4: MOMENTS / GALLERY MANAGEMENT -->
+          <section class="admin-section" id="gallerySection">
+            <div class="panel-card">
+              <div class="panel-head">
+                <div>
+                  <div class="eyebrow">MOMENTS FROM OUR MEETUPS</div>
+                  <h2>Moments / Gallery Management</h2>
+                </div>
+                <button type="button" class="btn btn-lime" id="toggleNewGalleryBtn">
+                  + Add New Event Gallery
+                </button>
+              </div>
+
+              <!-- Add New Event Gallery Form -->
+              <form id="newGalleryForm" class="inline-create-box" style="display: none;">
+                <div class="inline-create-head">
+                  <h3>Add New Event Gallery</h3>
+                  <button type="button" class="btn btn-outline btn-sm" id="cancelNewGalleryBtn">Cancel</button>
+                </div>
+
+                <div class="form-grid-3">
+                  <div class="field-group">
+                    <label for="galCategory">Event Category</label>
+                    <select id="galCategory" class="select" required>
+                      <option value="Hello Strangers">Hello Strangers</option>
+                      <option value="Cinepile Strangers">Cinepile Strangers</option>
+                      <option value="Social & Turf Meetups">Social &amp; Turf Meetups</option>
+                    </select>
+                  </div>
+                  <div class="field-group">
+                    <label for="galName">Event Name</label>
+                    <input id="galName" type="text" class="input" placeholder="e.g. Hello Strangers Chapter 4" required />
+                  </div>
+                  <div class="field-group">
+                    <label for="galDate">Event Date</label>
+                    <input id="galDate" type="date" class="input" required />
+                  </div>
+                  <div class="field-group">
+                    <label for="galVenue">Event Venue</label>
+                    <input id="galVenue" type="text" class="input" placeholder="e.g. Rooftop Cafe, Madurai" required />
+                  </div>
+                  <div class="field-group">
+                    <label for="galLinkedEvent">Link Registration Event (Optional)</label>
+                    <select id="galLinkedEvent" class="select">
+                      <option value="">None (use manual count)</option>
+                    </select>
+                  </div>
+                  <div class="field-group">
+                    <label for="galManualCount">Participant Count (if not linked)</label>
+                    <input id="galManualCount" type="number" class="input" min="0" value="20" />
+                  </div>
+                </div>
+
+                <!-- Multi-photo Dropzone & Staging Preview -->
+                <div class="upload-dropzone" id="newGalleryDropzone">
+                  <input
+                    type="file"
+                    id="newGalleryPhotosInput"
+                    accept="image/*"
+                    multiple
+                    hidden
+                  />
+                  <div class="dropzone-inner">
+                    <strong>Select or drop multiple event photographs</strong>
+                    <p>Images are automatically resized and optimized as WebP for fast public loading.</p>
+                    <button type="button" class="btn btn-indigo btn-sm" id="pickGalleryPhotosBtn">
+                      Choose Photographs
+                    </button>
+                  </div>
+                </div>
+
+                <div id="newGalleryPreviewWrap" style="display: none;">
+                  <div class="preview-header-row">
+                    <span class="eyebrow">STAGED PHOTOGRAPHS PREVIEW (BEFORE PUBLISH)</span>
+                    <span id="stagedPhotoCountLabel" style="font-size: 12.5px; color: #5c5775;"></span>
+                  </div>
+                  <div class="staged-photos-grid" id="stagedPhotosGrid"></div>
+                </div>
+
+                <div class="inline-create-actions">
+                  <span class="helper-note">Unpublished drafts remain hidden from public visitors until published.</span>
+                  <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                    <button type="button" class="btn btn-outline" id="saveGalleryDraftBtn">
+                      Save as Draft (Private)
+                    </button>
+                    <button type="submit" class="btn btn-lime" id="saveGalleryPublishBtn">
+                      Save &amp; Publish to Website
+                    </button>
+                  </div>
+                </div>
+              </form>
+
+              <!-- Gallery Status Filter Tabs -->
+              <div class="gallery-filter-pills" id="galleryFilterPills">
+                <button type="button" class="pill-filter active" data-gal-filter="all">All Galleries</button>
+                <button type="button" class="pill-filter" data-gal-filter="published">Published (Live)</button>
+                <button type="button" class="pill-filter" data-gal-filter="draft">Drafts (Private)</button>
+              </div>
+
+              <div class="galleries-stack" id="galleriesList"></div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <!-- Participant Details Modal -->
+    <div class="modal-backdrop" id="participantDetailModal" aria-hidden="true">
+      <div class="modal-box">
+        <div class="modal-head">
+          <div>
+            <div class="eyebrow">PARTICIPANT RECORD</div>
+            <h3 id="participantModalName">Participant Details</h3>
+          </div>
+          <button type="button" class="modal-close" data-close-modal="participantDetailModal" aria-label="Close">×</button>
+        </div>
+        <div id="participantModalBody"></div>
+      </div>
+    </div>
+
+    <!-- Gallery Preview Modal -->
+    <div class="modal-backdrop" id="galleryPreviewModal" aria-hidden="true">
+      <div class="modal-box modal-box--wide">
+        <div class="modal-head">
+          <div>
+            <div class="eyebrow" id="previewModalCategory">GALLERY PREVIEW</div>
+            <h3 id="previewModalTitle">Event Gallery</h3>
+          </div>
+          <button type="button" class="modal-close" data-close-modal="galleryPreviewModal" aria-label="Close">×</button>
+        </div>
+        <div id="galleryPreviewBody"></div>
+      </div>
+    </div>
+
+    <!-- Site Content & Security Settings Modal -->
+    <div class="modal-backdrop" id="siteSettingsModal" aria-hidden="true">
+      <div class="modal-box modal-box--wide">
+        <div class="modal-head">
+          <div>
+            <div class="eyebrow">WEBSITE &amp; SECURITY</div>
+            <h3>Site Content &amp; Admin Security</h3>
+          </div>
+          <button type="button" class="modal-close" data-close-modal="siteSettingsModal" aria-label="Close">×</button>
+        </div>
+
+        <div class="settings-tabs">
+          <button type="button" class="pill-filter active" data-settings-tab="secPanel">Admin Security</button>
+          <button type="button" class="pill-filter" data-settings-tab="heroPanel">Hero Photo</button>
+          <button type="button" class="pill-filter" data-settings-tab="boardPanel">Board Members</button>
+          <button type="button" class="pill-filter" data-settings-tab="storiesPanel">Stranger Stories</button>
+        </div>
+
+        <div class="settings-panel active" id="secPanel">
+          <form id="changePasswordForm" class="settings-form">
+            <div class="field-group">
+              <label for="newAdminUsername">Admin Username</label>
+              <input id="newAdminUsername" type="text" class="input" placeholder="Leave unchanged or enter new username" />
+            </div>
+            <div class="field-group">
+              <label for="currentPassword">Current Password</label>
+              <input id="currentPassword" type="password" class="input" required />
+            </div>
+            <div class="field-group">
+              <label for="newPassword">New Password (min 6 characters)</label>
+              <input id="newPassword" type="password" class="input" minlength="6" required />
+            </div>
+            <div class="form-msg" id="passwordMsg"></div>
+            <button type="submit" class="btn btn-indigo">Update Credentials</button>
+          </form>
+        </div>
+
+        <div class="settings-panel" id="heroPanel">
+          <div style="max-width: 440px;">
+            <div class="photo-preview" id="heroPhotoPreview" style="border-radius: 12px;">
+              <span>[ Photo: KonvoKrew meetup in Madurai ]</span>
+            </div>
+            <div style="display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap;">
+              <label class="btn btn-indigo btn-sm" style="cursor: pointer;">
+                Upload / Change Photo
+                <input type="file" id="heroPhotoInput" accept="image/*" hidden />
+              </label>
+              <button type="button" class="btn btn-danger btn-sm" id="removeHeroPhotoBtn">
+                Remove Photo
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="settings-panel" id="boardPanel">
+          <div style="display: flex; justify-content: flex-end; margin-bottom: 14px;">
+            <button type="button" class="btn btn-lime btn-sm" id="addBoardMemberBtn">+ Add Member</button>
+          </div>
+          <div class="editor-grid" id="boardEditorGrid"></div>
+        </div>
+
+        <div class="settings-panel" id="storiesPanel">
+          <div class="editor-grid" id="storiesEditorGrid"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <!-- Complete Current Cycle & Create New Cycle Modal -->
+    <div class="modal-backdrop" id="newCycleModal" aria-hidden="true">
+      <div class="modal-box modal-box--wide">
+        <div class="modal-head">
+          <div>
+            <div class="eyebrow">EVENT CYCLE TRANSITION</div>
+            <h3>Complete Current Cycle &amp; Create New Cycle</h3>
+          </div>
+          <button type="button" class="modal-close" data-close-modal="newCycleModal" aria-label="Close">×</button>
+        </div>
+        <form id="newCycleForm">
+          <div class="inline-create-box" style="margin-bottom:16px;background:#fff7ed;border-color:#fed7aa;">
+            <p style="font-size:13px;color:#7c2d12;margin-bottom:10px;">
+              All existing participant registrations and waiting-list records in the current cycle will be permanently preserved in <strong>Event History</strong>. A fresh 90-seat cycle (3 meetups × 15 Male + 15 Female) will be activated immediately on the public website.
+            </p>
+            <label class="checkbox-inline" style="font-weight:700;color:#7c2d12;">
+              <input type="checkbox" id="cyclePrevCompletedCheck" required />
+              Yes, I confirm that the previous 3 meetups have been completed.
+            </label>
+          </div>
+
+          <div class="field-group" style="margin-bottom:16px;">
+            <label for="nextCycleNameInput">Next Event Cycle Name</label>
+            <input
+              type="text"
+              id="nextCycleNameInput"
+              class="input"
+              placeholder="e.g. Cycle 2 · Coimbatore Edition"
+              required
+            />
+          </div>
+
+          <div class="cycle-meetups-form-grid" id="newCycleMeetupsInputs"></div>
+
+          <div id="newCycleFinalConfirmBox" class="inline-create-box" style="display:none;margin-top:16px;background:#ecfccb;border-color:#bef264;">
+            <p style="font-size:13px;color:#365314;font-weight:600;margin-bottom:8px;">
+              Final Confirmation: Ready to archive the current cycle and publish the 3 fresh meetups (15 Male + 15 Female each, 90 seats total)?
+            </p>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <button type="submit" class="btn btn-indigo" id="confirmActivateNewCycleBtn">
+                Confirm &amp; Activate New Cycle
+              </button>
+              <button type="button" class="btn btn-outline btn-sm" id="cancelFinalCycleConfirmBtn">
+                Review Details
+              </button>
+            </div>
+          </div>
+
+          <div class="inline-create-actions" id="newCycleStep1Actions">
+            <span class="helper-note">Nothing is reset until you confirm.</span>
+            <div style="display:flex;gap:10px;">
+              <button type="button" class="btn btn-outline" data-close-modal="newCycleModal">Cancel</button>
+              <button type="button" class="btn btn-lime" id="proceedNewCycleConfirmBtn">
+                Review &amp; Final Confirm →
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Razorpay Refund & Cancellation Modal -->
+    <div class="modal-backdrop" id="refundModal" aria-hidden="true">
+      <div class="modal-box">
+        <div class="modal-head">
+          <div>
+            <div class="eyebrow">RAZORPAY REFUND &amp; SEAT RELEASE</div>
+            <h3 id="refundModalTitle">Cancel / Refund Registration</h3>
+          </div>
+          <button type="button" class="modal-close" data-close-modal="refundModal" aria-label="Close">×</button>
+        </div>
+        <form id="refundForm" class="settings-form" style="max-width:100%;">
+          <input type="hidden" id="refundRegId" />
+          <div id="refundRegSummary" style="background:#f4f3fc;border:1px solid #e3e0f2;border-radius:12px;padding:12px;font-size:13px;"></div>
+          <div class="field-group">
+            <label for="refundActionType">Action</label>
+            <select id="refundActionType" class="select">
+              <option value="cancel">Cancel &amp; Release Seat</option>
+              <option value="reject">Reject Registration</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="refundPercentSelect">Razorpay Refund Option</label>
+            <select id="refundPercentSelect" class="select">
+              <option value="100">100% Refund via Razorpay</option>
+              <option value="50">50% Refund via Razorpay</option>
+              <option value="25">25% Refund via Razorpay</option>
+              <option value="custom">Custom Amount (INR)</option>
+              <option value="0">No Refund (Release Seat / Cancel Only)</option>
+            </select>
+          </div>
+          <div class="field-group" id="customRefundAmountWrap" style="display:none;">
+            <label for="customRefundAmountInput">Custom Refund Amount (INR)</label>
+            <input type="number" id="customRefundAmountInput" class="input" min="1" step="0.01" />
+          </div>
+          <div class="field-group">
+            <label for="refundReasonInput">Reason / Admin Note</label>
+            <input type="text" id="refundReasonInput" class="input" placeholder="e.g. Participant requested cancellation 5 days prior" />
+          </div>
+          <div class="form-msg" id="refundModalMsg"></div>
+          <div style="display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;">
+            <button type="button" class="btn btn-outline" data-close-modal="refundModal">Close</button>
+            <button type="submit" class="btn btn-danger" id="submitRefundBtn">Process Action</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script src="/admin.js"></script>
+  </body>
+</html>
