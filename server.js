@@ -1256,6 +1256,10 @@ app.get('/register', (_req, res) => {
   res.sendFile(path.join(PUBLIC_DIR, 'register.html'));
 });
 
+app.get('/ticket', (_req, res) => {
+  res.sendFile(path.join(PUBLIC_DIR, 'ticket.html'));
+});
+
 // Clean admin page routes
 app.get('/admin/login', (req, res) => {
   if (isAdminAuthenticated(req)) {
@@ -1769,15 +1773,17 @@ app.get('/api/registrations/lookup', (req, res) => {
     return res.status(404).json({ error: 'No registration found with that ID.' });
   }
 
+  let participantVerified = false;
   if (contactRaw) {
     const emailMatch = String(registration.email || '').trim().toLowerCase() === contactRaw;
     const mobileMatch = contactMobile && registration.registeredMobileNumber === contactMobile;
-    if (!emailMatch && !mobileMatch) {
+    participantVerified = Boolean(emailMatch || mobileMatch);
+    if (!participantVerified) {
       return res.status(403).json({ error: 'Contact details do not match this Registration ID.' });
     }
   }
 
-  return res.json({
+  const response = {
     id: registration.id,
     confirmationId: registration.confirmationId || '',
     participantName: registration.name,
@@ -1797,7 +1803,29 @@ app.get('/api/registrations/lookup', (req, res) => {
     razorpayPaymentId: registration.razorpayPaymentId || '',
     confirmedAt: registration.confirmedAt || '',
     createdAt: registration.createdAt
-  });
+  };
+
+  // Ticket details are returned only after the participant proves ownership
+  // with the email or mobile number. Current no-payment registrations are confirmed directly.
+  if (
+    participantVerified &&
+    (registration.paymentStatus === PAYMENT_STATUS.SUCCESS ||
+      (registration.paymentStatus === PAYMENT_STATUS.NOT_REQUIRED &&
+        registration.registrationStatus === REG_STATUS.CONFIRMED))
+  ) {
+    response.ticket = {
+      id: registration.confirmationId || registration.id,
+      participantName: registration.name,
+      eventName: registration.eventName,
+      eventDateTime: registration.eventDateTime,
+      eventVenue: registration.eventVenue,
+      gender: registration.gender,
+      paymentStatus: registration.paymentStatus,
+      registrationStatus: registration.registrationStatus
+    };
+  }
+
+  return res.json(response);
 });
 
 // Admin Auth API

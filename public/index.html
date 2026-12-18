@@ -8,7 +8,13 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
   </head>
   <body>
-    <div class="hero-wrapper">
+    <div class="desktop-utility-bar" aria-label="Site information">
+      <div class="desktop-utility-inner">
+        <span>KONVOKREW · MADURAI, TAMIL NADU</span>
+        <span>Conceptualized, Designed &amp; Developed by Rajarajan.</span>
+      </div>
+    </div>
+    <div class="hero-wrapper" id="home">
       <header class="site-header">
         <div class="container header-inner">
           <a href="/" class="brand" aria-label="KonvoKrew Home">
@@ -17,20 +23,23 @@
           </a>
 
           <nav class="nav-links" aria-label="Primary Navigation">
+            <a class="desktop-home-link is-active" href="#home" aria-current="page">Home</a>
             <a href="#events">Events</a>
-            <a href="#vision">About</a>
             <a href="#stories">Blog</a>
-            <a href="/register">Register now</a>
-            <a href="#rules">Rules &amp; refunds</a>
-            <a href="/register" class="nav-cta">Book a spot</a>
+            <a href="#contact">Contact Us</a>
+            <a href="#rules">Protocol</a>
+            <a href="#refund-policy">Refund Policy</a>
+            <a href="#board">Our Team</a>
+            <a href="/register" class="nav-cta">Register ↗</a>
           </nav>
 
           <button
             type="button"
             class="mobile-menu-btn"
             id="mobileMenuBtn"
-            aria-label="Toggle navigation menu"
+            aria-label="Open navigation menu"
             aria-expanded="false"
+            aria-controls="mobileNavDrawer"
           >
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
               <line x1="4" y1="7" x2="20" y2="7" />
@@ -41,19 +50,33 @@
         </div>
       </header>
 
-      <div class="mobile-nav-drawer" id="mobileNavDrawer">
-        <a href="#events">Events</a>
-        <a href="#vision">About</a>
-        <a href="#stories">Blog</a>
-        <a href="/register">Register now</a>
-        <a href="#rules">Rules &amp; refunds</a>
-        <a href="/register" class="nav-cta">Book a spot</a>
-      </div>
+      <nav class="mobile-nav-drawer" id="mobileNavDrawer" aria-label="Mobile navigation" aria-hidden="true" inert>
+        <div class="mobile-nav-heading">
+          <a href="/" class="brand" aria-label="KonvoKrew Home">
+            <img class="brand-icon" src="/brand-mark.png" alt="" />
+            <span class="mobile-nav-brand-copy"><strong>KonvoKrew</strong><small>MADURAI</small></span>
+          </a>
+          <button type="button" class="mobile-nav-close" id="mobileNavCloseBtn" aria-label="Close navigation menu">×</button>
+        </div>
+        <div class="mobile-nav-eyebrow">FIND YOUR PEOPLE / MADURAI</div>
+        <a class="mobile-nav-link is-active" href="#home" aria-current="page"><span>Home</span></a>
+        <a class="mobile-nav-link" href="#events"><span>Events</span></a>
+        <a class="mobile-nav-link" href="#stories"><span>Blog</span></a>
+        <a class="mobile-nav-link" href="#contact"><span>Contact Us</span></a>
+        <a class="mobile-nav-link" href="#rules"><span>Protocol</span></a>
+        <a class="mobile-nav-link" href="#refund-policy"><span>Refund Policy</span></a>
+        <a class="mobile-nav-link" href="#board"><span>Our Team</span></a>
+      </nav>
+      <button type="button" class="mobile-nav-backdrop" id="mobileNavBackdrop" aria-label="Close navigation menu" tabindex="-1"></button>
 
       <section class="hero-section">
         <div class="container hero-grid">
-          <div>
-            <h1 class="hero-title">Madurai<br />Weekly Meetups</h1>
+          <div class="hero-copy">
+            <div class="hero-club-label">THE MADURAI MEETUP CLUB</div>
+            <h1 class="hero-title">
+              <span class="hero-title-desktop">Strangers Today.<br /><span>Friends Tomorrow.</span></span>
+              <span class="hero-title-mobile">Madurai<br />Weekly Meetups</span>
+            </h1>
             <p class="hero-tagline">Strangers today.<br />Friends for real.</p>
             <p class="hero-desc">
               KonvoKrew brings people together in Madurai through interactive meetups, social games
@@ -66,28 +89,24 @@
             </div>
           </div>
 
-          <div class="next-meetup-card" id="next-meetup">
-            <div class="meetup-photo-box" id="heroPhotoBox">
-              <span class="meetup-photo-placeholder">[ Photo: KonvoKrew meetup in Madurai ]</span>
-            </div>
-
+          <div class="next-meetup-card hero-rsvp-card" id="next-meetup">
             <div class="next-meetup-body">
-              <div class="eyebrow" id="heroCycleEyebrow">NEXT MEETUP</div>
-              <h2 class="next-meetup-title" id="heroEventTitle">[EVENT NAME] · [DATE, TIME]</h2>
-              <p class="next-meetup-venue" id="heroEventVenue">[VENUE, MADURAI]</p>
-
-              <div class="slots-grid">
-                <div class="slot-box">
-                  <div class="slot-label">Male slots</div>
-                  <div class="slot-value" id="heroMaleSlots">[X] left</div>
-                </div>
-                <div class="slot-box">
-                  <div class="slot-label">Female slots</div>
-                  <div class="slot-value" id="heroFemaleSlots">[X] left</div>
-                </div>
+              <div class="hero-rsvp-heading">
+                <div class="eyebrow" id="heroCycleEyebrow">RSVP / MADURAI</div>
+                <span class="hero-next-badge">NEXT UP</span>
               </div>
-
-              <a href="/register" id="heroRegisterBtn" class="btn-indigo-full">Register now</a>
+              <h2 class="hero-upcoming-title">Upcoming Events</h2>
+              <div class="hero-event-summary">
+                <strong id="heroEventTitle">Meet new people</strong>
+                <span id="heroEventVenue">Upcoming meetup · Madurai</span>
+              </div>
+              <form class="hero-rsvp-form" id="heroRsvpForm">
+                <label class="visually-hidden" for="heroRsvpName">Full name</label>
+                <input id="heroRsvpName" name="name" type="text" placeholder="Your name" autocomplete="name" required />
+                <label class="visually-hidden" for="heroRsvpEmail">Email address</label>
+                <input id="heroRsvpEmail" name="email" type="email" placeholder="you@example.com" autocomplete="email" required />
+                <button type="submit" class="btn-lime hero-rsvp-submit">Continue to registration <span aria-hidden="true">↗</span></button>
+              </form>
             </div>
           </div>
         </div>
@@ -322,7 +341,7 @@
         </div>
 
         <div class="refund-card">
-          <div class="refund-card-header">Refund policy</div>
+          <div class="refund-card-header" id="refund-policy">Refund policy</div>
           <div class="refund-rows">
             <div class="refund-row">
               <span>6 to 5 days before</span>
@@ -362,7 +381,7 @@
       </div>
     </section>
 
-    <footer class="site-footer">
+    <footer class="site-footer" id="contact">
       <div class="container">
         <div class="footer-grid">
           <div>
@@ -440,6 +459,7 @@
     <script>
       (() => {
         const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+        const compactLayout = window.matchMedia('(max-width: 960px)');
         const duration = 10000;
         const horizontalRadiusRatio = 0.38;
         const verticalRadiusRatio = 0.18;
@@ -454,6 +474,7 @@
           frameId = 0;
           getCards().forEach((card) => {
             card.style.translate = 'none';
+            card.style.zIndex = '';
           });
           orbit = null;
         };
@@ -465,15 +486,26 @@
 
           currentCards.forEach((card) => {
             card.style.translate = 'none';
+            card.style.zIndex = '';
           });
 
           const gridRect = grid.getBoundingClientRect();
+          const cardRect = currentCards[0].getBoundingClientRect();
+          const compact = compactLayout.matches;
+          const compactRadiusX = Math.max(0, (gridRect.width - cardRect.width) / 2 - 4);
+          const compactRadiusY = Math.max(0, Math.min(
+            compactRadiusX * 0.4,
+            (gridRect.height - cardRect.height) / 2 - 4,
+          ));
           orbit = {
             cards: currentCards,
+            compact,
+            gridWidth: grid.clientWidth,
+            gridHeight: grid.clientHeight,
             centerX: gridRect.left + gridRect.width / 2,
             centerY: gridRect.top + gridRect.height / 2,
-            radiusX: gridRect.width * horizontalRadiusRatio,
-            radiusY: Math.min(
+            radiusX: compact ? compactRadiusX : gridRect.width * horizontalRadiusRatio,
+            radiusY: compact ? compactRadiusY : Math.min(
               gridRect.height * verticalRadiusRatio,
               gridRect.width * verticalRadiusRatio,
             ),
@@ -490,23 +522,30 @@
 
         const animate = (time) => {
           if (document.hidden || reducedMotion.matches) {
-            frameId = 0;
+            stop();
             return;
           }
 
-          if (!orbit || orbit.cards.some((card) => !card.isConnected)) captureOrbit();
+          const grid = document.getElementById('storiesGrid');
+          if (
+            !orbit || !grid || orbit.compact !== compactLayout.matches ||
+            orbit.gridWidth !== grid.clientWidth || orbit.gridHeight !== grid.clientHeight ||
+            orbit.cards.some((card) => !card.isConnected)
+          ) captureOrbit();
           if (!orbit) {
             frameId = requestAnimationFrame(animate);
             return;
           }
 
           if (!startTime) startTime = time;
-          const progress = ((time - startTime) % duration) / duration;
+          const orbitDuration = orbit.compact ? 14000 : duration;
+          const progress = ((time - startTime) % orbitDuration) / orbitDuration;
           orbit.cards.forEach((card, index) => {
-            const angle = progress * Math.PI * 2 + (index * Math.PI) / 3;
+            const angle = progress * Math.PI * 2 + (index * Math.PI * 2) / orbit.cards.length;
             const x = orbit.centerX + Math.cos(angle) * orbit.radiusX - orbit.starts[index].x;
             const y = orbit.centerY + Math.sin(angle) * orbit.radiusY - orbit.starts[index].y;
             card.style.translate = `${x}px ${y}px`;
+            if (orbit.compact) card.style.zIndex = String(10 + Math.round((Math.sin(angle) + 1) * 5));
           });
           frameId = requestAnimationFrame(animate);
         };
@@ -524,10 +563,13 @@
         });
 
         window.addEventListener('resize', () => {
-          if (!document.hidden && !reducedMotion.matches) {
-            stop();
-            start();
-          }
+          stop();
+          start();
+        });
+
+        compactLayout.addEventListener('change', () => {
+          stop();
+          start();
         });
 
         reducedMotion.addEventListener('change', () => {

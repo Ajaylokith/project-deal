@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Your ticket · KonvoKrew</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <style>
+      .ticket-page { max-width: 760px; margin: 48px auto; padding: 24px; }
+      .ticket-page-card { background: #fff; border: 1px solid #ded9f5; border-radius: 18px; padding: 28px; box-shadow: 0 14px 40px #21154412; }
+      .ticket-page-card h1 { margin: 0 0 8px; color: #211544; }
+      .ticket-page-card > p { color: #5c5775; margin: 0 0 24px; }
+      .ticket-page-actions { display: flex; gap: 12px; margin-top: 20px; }
+      .ticket-page-actions a { text-decoration: none; text-align: center; }
+      @media (max-width: 600px) { .ticket-page { margin: 20px auto; padding: 14px; } .ticket-page-card { padding: 20px; } }
+      @media print { body { background: #fff !important; } .ticket-page { margin: 0; max-width: none; padding: 0; } .ticket-page-card { border: 0; box-shadow: none; } .ticket-page-actions { display: none; } }
+    </style>
+  </head>
+  <body class="register-body">
+    <header class="site-header site-header--solid">
+      <div class="container header-inner">
+        <a href="/" class="brand" aria-label="KonvoKrew Home">
+          <img class="brand-icon" src="/brand-mark.png" alt="" />
+          <span>KonvoKrew</span>
+        </a>
+        <a href="/" class="back-home-link">← Back to home</a>
+      </div>
+    </header>
+    <main class="ticket-page">
+      <section class="ticket-page-card">
+        <div class="eyebrow">REGISTRATION COMPLETE</div>
+        <h1>Your meetup ticket</h1>
+        <p>Your seat is reserved. Keep this ticket for the meetup.</p>
+        <div id="ticketContent"></div>
+        <div class="ticket-page-actions">
+          <button type="button" class="btn-indigo-full" id="downloadTicketBtn">Download ticket</button>
+          <a href="/" class="btn-admin-outline">Back to home</a>
+        </div>
+      </section>
+    </main>
+    <script src="/ticket.js"></script>
+  </body>
+</html>

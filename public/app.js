@@ -1,20 +1,99 @@
 (function () {
+  // Keep link feedback visible during a touch, including on Android browsers.
+  let pressedFooterLink = null;
+  let footerPressTimer;
+  const clearFooterPress = () => {
+    pressedFooterLink?.classList.remove('is-touch-pressed');
+    pressedFooterLink = null;
+    clearTimeout(footerPressTimer);
+  };
+  document.addEventListener('pointerdown', (event) => {
+    if (event.pointerType !== 'touch') return;
+    clearFooterPress();
+    const link = event.target.closest('.footer-links a');
+    if (!link) return;
+    pressedFooterLink = link;
+    link.classList.add('is-touch-pressed');
+  }, { passive: true });
+  document.addEventListener('pointerup', () => {
+    if (pressedFooterLink) footerPressTimer = setTimeout(clearFooterPress, 160);
+  }, { passive: true });
+  document.addEventListener('pointercancel', clearFooterPress, { passive: true });
+  window.addEventListener('pagehide', clearFooterPress);
+
   const mobileBtn = document.getElementById('mobileMenuBtn');
   const mobileDrawer = document.getElementById('mobileNavDrawer');
+  const mobileBackdrop = document.getElementById('mobileNavBackdrop');
+  const mobileCloseBtn = document.getElementById('mobileNavCloseBtn');
 
   if (mobileBtn && mobileDrawer) {
-    mobileBtn.addEventListener('click', () => {
-      const open = mobileDrawer.classList.toggle('open');
+    const setMobileMenuOpen = (open) => {
+      mobileDrawer.classList.toggle('open', open);
+      mobileBackdrop?.classList.toggle('open', open);
       mobileBtn.setAttribute('aria-expanded', String(open));
+      mobileBtn.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+      mobileDrawer.setAttribute('aria-hidden', String(!open));
+      mobileDrawer.inert = !open;
+      document.body.classList.toggle('mobile-menu-open', open);
+      if (open) mobileCloseBtn?.focus();
+      else mobileBtn.focus();
+    };
+
+    mobileBtn.addEventListener('click', () => {
+      setMobileMenuOpen(mobileBtn.getAttribute('aria-expanded') !== 'true');
     });
+    mobileCloseBtn?.addEventListener('click', () => setMobileMenuOpen(false));
+    mobileBackdrop?.addEventListener('click', () => setMobileMenuOpen(false));
 
     mobileDrawer.querySelectorAll('a').forEach((link) => {
       link.addEventListener('click', () => {
-        mobileDrawer.classList.remove('open');
-        mobileBtn.setAttribute('aria-expanded', 'false');
+        if (link.classList.contains('mobile-nav-link')) {
+          mobileDrawer.querySelectorAll('.mobile-nav-link').forEach((navLink) => {
+            const selected = navLink === link;
+            navLink.classList.toggle('is-active', selected);
+            if (selected) navLink.setAttribute('aria-current', 'page');
+            else navLink.removeAttribute('aria-current');
+          });
+        }
+        setMobileMenuOpen(false);
       });
     });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && mobileBtn.getAttribute('aria-expanded') === 'true') {
+        setMobileMenuOpen(false);
+      }
+    });
   }
+
+  const heroRsvpForm = document.getElementById('heroRsvpForm');
+  if (heroRsvpForm) {
+    heroRsvpForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const name = document.getElementById('heroRsvpName').value.trim();
+      const email = document.getElementById('heroRsvpEmail').value.trim();
+      try {
+        sessionStorage.setItem('konvokrew-registration-prefill', JSON.stringify({ name, email }));
+      } catch (_error) {
+        // Continue to registration even when session storage is unavailable.
+      }
+      const params = new URLSearchParams();
+      if (heroRsvpForm.dataset.eventId) params.set('eventId', heroRsvpForm.dataset.eventId);
+      const query = params.toString();
+      window.location.href = query ? `/register?${query}` : '/register';
+    });
+  }
+
+  document.querySelectorAll('.nav-links a:not(.nav-cta)').forEach((link) => {
+    link.addEventListener('click', () => {
+      document.querySelectorAll('.nav-links a:not(.nav-cta)').forEach((navLink) => {
+        const selected = navLink === link;
+        navLink.classList.toggle('is-active', selected);
+        if (selected) navLink.setAttribute('aria-current', 'page');
+        else navLink.removeAttribute('aria-current');
+      });
+    });
+  });
 
   const contentModal = document.getElementById('contentModal');
   const modalBox = contentModal ? contentModal.querySelector('.modal-box') : null;
@@ -289,44 +368,16 @@
       if (!res.ok) return;
       const data = await res.json();
 
-      // Hero photo
-      const heroPhotoBox = document.getElementById('heroPhotoBox');
-      if (heroPhotoBox && data.sitePhotos && data.sitePhotos.heroPhoto) {
-        heroPhotoBox.innerHTML = `<img src="${escapeHtml(
-          data.sitePhotos.heroPhoto
-        )}" alt="KonvoKrew meetup in Madurai" />`;
-      }
-
       // Featured / Next Meetup card
       const activeCycle = data.activeCycle;
       const events = data.upcomingEvents || [];
       const featured = events.find((e) => e.isFeatured) || events[0];
-      const heroEyebrow = document.getElementById('heroCycleEyebrow');
-      if (heroEyebrow && activeCycle && activeCycle.name) {
-        heroEyebrow.textContent = `NEXT MEETUP · ${activeCycle.name.toUpperCase()}`;
-      }
       if (featured) {
         const titleEl = document.getElementById('heroEventTitle');
         const venueEl = document.getElementById('heroEventVenue');
-        const maleEl = document.getElementById('heroMaleSlots');
-        const femaleEl = document.getElementById('heroFemaleSlots');
-        const regBtn = document.getElementById('heroRegisterBtn');
-
-        if (titleEl) titleEl.textContent = `${featured.name} · ${featured.dateTime}`;
-        if (venueEl) venueEl.textContent = `${featured.venue} · Fee ₹${Number(featured.registrationAmount || 499)}`;
-        if (maleEl) {
-          maleEl.textContent =
-            featured.maleSlotsLeft <= 0
-              ? 'Slots Full'
-              : `${featured.maleSlotsLeft} remaining (${featured.maleBooked}/${featured.maleSlotsTotal})`;
-        }
-        if (femaleEl) {
-          femaleEl.textContent =
-            featured.femaleSlotsLeft <= 0
-              ? 'Slots Full'
-              : `${featured.femaleSlotsLeft} remaining (${featured.femaleBooked}/${featured.femaleSlotsTotal})`;
-        }
-        if (regBtn) regBtn.href = `/register?eventId=${encodeURIComponent(featured.id)}`;
+        if (titleEl) titleEl.textContent = featured.name;
+        if (venueEl) venueEl.textContent = `${featured.dateTime} · ${featured.venue}`;
+        if (heroRsvpForm) heroRsvpForm.dataset.eventId = featured.id;
       }
 
       // Active Cycle & Live 3 Meetup Sessions

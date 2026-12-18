@@ -122,6 +122,14 @@
               <strong id="sidebarEventFee">₹499</strong>
             </div>
             <div class="your-event-slots-live" id="sidebarSlotsLive"></div>
+            <details class="gpay-qr">
+              <summary>View GPay QR code</summary>
+              <div class="gpay-qr-content">
+                <img src="/gpay-qr.png" alt="GPay UPI payment QR code for Sankarz Vishal" />
+                <p>Scan with any UPI app. Payments are not verified on this page.</p>
+                <a href="/gpay-qr.png" download="KonvoKrew-GPay-QR.png">Save QR image</a>
+              </div>
+            </details>
           </div>
 
           <div class="cancel-refund-card">
@@ -144,31 +152,6 @@
             </div>
           </div>
 
-          <div class="cancel-refund-card">
-            <h3 class="cancel-refund-title" style="margin-bottom: 8px;">Check registration status</h3>
-            <p style="font-size: 12.5px; color: #5c5775; margin-bottom: 12px;">
-              Enter your Registration ID or Confirmation ID to check Admin Review, Waiting List position, or Confirmation details.
-            </p>
-            <form id="statusLookupForm" class="status-lookup-form">
-              <input
-                id="lookupQueryInput"
-                type="text"
-                class="status-lookup-input"
-                placeholder="Registration ID (e.g. KK-... or KKC-...)"
-                required
-              />
-              <input
-                id="lookupContactInput"
-                type="text"
-                class="status-lookup-input"
-                placeholder="Mobile or Email (optional)"
-              />
-              <button type="submit" class="btn-indigo-full" style="margin-top: 4px; padding: 10px 16px;">
-                Check Status
-              </button>
-            </form>
-            <div id="statusLookupResult" class="status-lookup-result" style="display: none;"></div>
-          </div>
         </aside>
       </div>
     </main>

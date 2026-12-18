@@ -18,6 +18,17 @@
   let events = [];
   let initialSelectionApplied = false;
 
+  try {
+    const prefill = JSON.parse(sessionStorage.getItem('konvokrew-registration-prefill') || 'null');
+    if (prefill) {
+      document.getElementById('fullName').value = String(prefill.name || '');
+      document.getElementById('emailInput').value = String(prefill.email || '');
+      sessionStorage.removeItem('konvokrew-registration-prefill');
+    }
+  } catch (_error) {
+    // Registration can continue normally if session storage is unavailable.
+  }
+
   function showFeedback(type, html) {
     feedbackEl.className = `form-feedback show ${type}`;
     feedbackEl.innerHTML = html;
@@ -36,6 +47,46 @@
       .replace(/"/g, '&quot;')
       .replace(/'/g, '&#39;');
   }
+
+  function ticketCardHtml(ticket) {
+    return `<section class="participant-ticket" aria-label="Registration ticket">
+      <div class="participant-ticket-heading">
+        <span>REGISTRATION TICKET</span>
+        <strong>${escapeHtml(ticket.id || '-')}</strong>
+      </div>
+      <div class="participant-ticket-details">
+        <div><span>Participant</span><strong>${escapeHtml(ticket.participantName || '-')}</strong></div>
+        <div><span>Meetup</span><strong>${escapeHtml(ticket.eventName || '-')}</strong></div>
+        <div><span>Date &amp; time</span><strong>${escapeHtml(ticket.eventDateTime || '-')}</strong></div>
+        <div><span>Venue</span><strong>${escapeHtml(ticket.eventVenue || '-')}</strong></div>
+        <div><span>Gender slot</span><strong>${escapeHtml(ticket.gender || '-')}</strong></div>
+        <div><span>Registration</span><strong>${escapeHtml(ticket.registrationStatus || '-')}</strong></div>
+      </div>
+    </section>`;
+  }
+
+  function ticketDownloadButtonHtml(ticket) {
+    const data = encodeURIComponent(JSON.stringify(ticket));
+    return `<button type="button" class="btn-indigo-full ticket-download-btn" data-ticket="${data}" style="margin-top:12px;">Download ticket</button>`;
+  }
+
+  document.addEventListener('click', (event) => {
+    const button = event.target.closest('.ticket-download-btn');
+    if (!button) return;
+    try {
+      const ticket = JSON.parse(decodeURIComponent(button.dataset.ticket || ''));
+      const html = `<!doctype html><html><head><meta charset="utf-8"><title>KonvoKrew Ticket</title><style>body{font:16px Arial,sans-serif;padding:32px;color:#211544}.ticket{max-width:620px;margin:auto;border:2px solid #4f46e5;border-radius:16px;padding:24px}.title{font-weight:bold;color:#4f46e5;font-size:22px;margin-bottom:18px}.row{padding:10px 0;border-bottom:1px solid #ddd}.row span{display:block;color:#665f7b;font-size:12px;margin-bottom:4px}</style></head><body><article class="ticket"><div class="title">KONVOKREW · REGISTRATION TICKET</div>${[['Ticket ID',ticket.id],['Participant',ticket.participantName],['Meetup',ticket.eventName],['Date & time',ticket.eventDateTime],['Venue',ticket.eventVenue],['Gender slot',ticket.gender],['Registration',ticket.registrationStatus]].map(([label,value])=>`<div class="row"><span>${escapeHtml(label)}</span><strong>${escapeHtml(value||'-')}</strong></div>`).join('')}</article></body></html>`;
+      const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `KonvoKrew-ticket-${String(ticket.id || 'registration').replace(/[^a-z0-9_-]/gi, '-')}.html`;
+      link.click();
+      URL.revokeObjectURL(url);
+    } catch (_error) {
+      // Ignore malformed ticket data.
+    }
+  });
 
   function updateSelectedEventUI() {
     const selectedId = eventSelect.value;
@@ -114,8 +165,10 @@
       events.forEach((evt) => {
         const opt = document.createElement('option');
         opt.value = evt.id;
-        const prefix = evt.sessionLabel ? `${evt.sessionLabel} — ` : '';
-        opt.textContent = `${prefix}${evt.name} (${evt.dateTime}) · ₹${Number(evt.registrationAmount || 499)}`;
+        // Keep native select options short so the browser's popup stays within
+        // narrow tabs and mobile viewports. The selected event's date, venue,
+        // and fee are already shown in the event summary sidebar.
+        opt.textContent = evt.sessionLabel || evt.name;
         eventSelect.appendChild(opt);
       });
 
@@ -245,7 +298,6 @@
 
     submitBtn.disabled = true;
     submitBtn.textContent = 'Confirming...';
-
     try {
       const registrationResponse = await fetch('/api/registrations', {
         method: 'POST',
@@ -261,48 +313,18 @@
 
       const reg = registrationResult.registration;
       if (registrationResult.paymentRequired === false) {
-        const regStatus = reg.registrationStatus || 'Confirmed';
-        const isConfirmed = regStatus === 'Confirmed';
-        const statusHeadline = isConfirmed
-          ? 'Registration Confirmed!'
-          : regStatus === 'Waiting List'
-            ? `Placed on Waiting List (#${reg.waitingListPosition || 1})`
-            : 'Registration Submitted';
-
-        const confirmSignHtml = isConfirmed
-          ? `<div class="confirm-sign-header">
-               <span class="confirm-sign-icon" aria-hidden="true">
-                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-                   <polyline points="20 6 9 17 4 12" />
-                 </svg>
-               </span>
-               <div>
-                 <strong style="font-size:16px;display:block;">${escapeHtml(statusHeadline)}</strong>
-                 <span style="font-size:12.5px;color:#365314;">Your seat is reserved for this meetup.</span>
-               </div>
-             </div>`
-          : `<strong>${escapeHtml(statusHeadline)}</strong><br/>`;
-
-        showFeedback(
-          'success',
-          `${confirmSignHtml}
-          <div style="margin-top:8px;">
-            ${reg.confirmationId ? `Confirmation ID: <strong>${escapeHtml(reg.confirmationId)}</strong><br/>` : ''}
-            Registration ID: <strong>${escapeHtml(reg.id)}</strong><br/>
-            Participant Name: <strong>${escapeHtml(reg.name)}</strong><br/>
-            Meetup: <strong>${escapeHtml(reg.eventName)}</strong> (${escapeHtml(reg.eventDateTime)})<br/>
-            Venue: <strong>${escapeHtml(reg.eventVenue)}</strong><br/>
-            Gender Slot: <strong>${escapeHtml(reg.gender)}</strong><br/>
-            Registration Status: <strong>${escapeHtml(regStatus)}</strong>
-          </div>
-          <button type="button" class="btn-indigo-full" style="margin-top:12px;" onclick="window.location.href='/'">Continue to Home</button>`
-        );
-        if (registrationResult.event) {
-          events = events.map((ev) => (ev.id === registrationResult.event.id ? registrationResult.event : ev));
-        }
-        registerForm.reset();
-        if (peopleCountInput) peopleCountInput.value = '1';
-        await loadEvents();
+        sessionStorage.setItem('konvokrew-registration-ticket', JSON.stringify({
+          id: reg.confirmationId || reg.id,
+          participantName: reg.name,
+          eventName: reg.eventName,
+          eventDateTime: reg.eventDateTime,
+          eventVenue: reg.eventVenue,
+          gender: reg.gender,
+          registrationStatus: reg.registrationStatus || 'Confirmed'
+        }));
+        // Use the static page path so this also works when the running server
+        // has not yet loaded the newer clean /ticket route.
+        window.location.href = '/ticket.html';
         return;
       }
 
@@ -386,6 +408,15 @@
               Payment Status: <strong>${escapeHtml(verifiedReg.paymentStatus || 'Payment Successful')}</strong><br/>
               Registration Status: <strong>${escapeHtml(regStatus)}</strong><br/>
               <span style="display:inline-block;margin-top:6px;">${escapeHtml(statusGuidance)}</span>
+              ${ticketCardHtml({
+                id: verifiedReg.confirmationId || verifiedReg.id,
+                participantName: verifiedReg.name,
+                eventName: verifiedReg.eventName,
+                eventDateTime: verifiedReg.eventDateTime,
+                eventVenue: verifiedReg.eventVenue,
+                gender: verifiedReg.gender,
+                registrationStatus: regStatus
+              })}
               <br/><button type="button" class="btn-indigo-full" style="margin-top:12px;" onclick="window.location.href='/'">Back to Home</button>`
             );
 
@@ -469,6 +500,8 @@
               ? `<div style="margin-top:6px;padding-top:6px;border-top:1px solid #d9d6ea;">${escapeHtml(data.notificationMessage)}</div>`
               : ''
           }
+          ${data.ticket ? `${ticketCardHtml(data.ticket)}${ticketDownloadButtonHtml(data.ticket)}`
+            : '<div style="margin-top:8px;">Enter the registered email or mobile number above to view and download your ticket.</div>'}
         `;
       } catch (_err) {
         statusLookupResult.className = 'status-lookup-result is-error';
